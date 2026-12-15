@@ -116,13 +116,12 @@ input{display:block;width:100%;padding:13px;margin:12px 0;background:#252525;bor
 <p id="message">Авторизация будет подключена через защищённый сервер.</p>
 </div>
 </div>
-
 <footer>
 <p><b style="color:#ff303f">SAYINT RP</b> — CRMP ROLEPLAY</p>
 <p>© 2026 SAYINT RP. Все права защищены.</p>
 </footer>
-
 <script>
+ 
 function openLogin(){
  document.getElementById('login').style.display='flex';
 }
@@ -130,41 +129,6 @@ function closeLogin(){
  document.getElementById('login').style.display='none';
 }
 async function loginAdmin(e) {
-  e.preventDefault();
-
-  const message = document.getElementById('message');
-  const button = e.submitter;
-
-  button.disabled = true;
-  message.textContent = 'Проверяем данные...';
-
-  try {
-    const response = await fetch('/api/login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      credentials: 'same-origin',
-      body: JSON.stringify({
-        email: document.getElementById('email').value,
-        password: document.getElementById('password').value
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      message.textContent = data.error || 'Ошибка входа';
-      return;
-    }
-
-    window.location.href = '/admin.html';
-
-  } catch (error) {
-    message.textContent = 'Ошибка соединения с сервером';
-  } finally {
-    button.disabled = false;
-  }
 }
  e.preventDefault();
  document.getElementById('message').textContent=
