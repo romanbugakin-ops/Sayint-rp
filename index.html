@@ -129,32 +129,39 @@ function openLogin(){
 function closeLogin(){
  document.getElementById('login').style.display='none';
 }
-function async function loginAdmin(e) {
+async function loginAdmin(e) {
   e.preventDefault();
+
   const message = document.getElementById('message');
-  const button = e.submitter || e.target.querySelector('button[type="submit"]');
+  const button = e.submitter;
+
   button.disabled = true;
-  message.textContent = 'Проверяем данные…';
+  message.textContent = 'Проверяем данные...';
 
   try {
     const response = await fetch('/api/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json'
+      },
       credentials: 'same-origin',
       body: JSON.stringify({
         email: document.getElementById('email').value,
         password: document.getElementById('password').value
       })
     });
+
     const data = await response.json();
 
     if (!response.ok) {
-      message.textContent = data.error || 'Не удалось войти.';
+      message.textContent = data.error || 'Ошибка входа';
       return;
     }
-    location.href = '/admin.html';
-  } catch {
-    message.textContent = 'Ошибка соединения. Попробуйте ещё раз.';
+
+    window.location.href = '/admin.html';
+
+  } catch (error) {
+    message.textContent = 'Ошибка соединения с сервером';
   } finally {
     button.disabled = false;
   }
@@ -166,4 +173,3 @@ function async function loginAdmin(e) {
 </script>
 </body>
 </html>
-
