@@ -1,0 +1,35 @@
+В index.html замени текущую функцию loginAdmin(e) на этот код:
+
+async function loginAdmin(e) {
+  e.preventDefault();
+  const message = document.getElementById('message');
+  const button = e.submitter || e.target.querySelector('button[type="submit"]');
+  button.disabled = true;
+  message.textContent = 'Проверяем данные…';
+
+  try {
+    const response = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      })
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      message.textContent = data.error || 'Не удалось войти.';
+      return;
+    }
+    location.href = '/admin.html';
+  } catch {
+    message.textContent = 'Ошибка соединения. Попробуйте ещё раз.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+Дополнительно можно заменить начальный текст элемента #message на:
+Введите почту и пароль администратора.
